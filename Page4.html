@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Second Web Page</title>
+  <meta charset="utf-8" />
+  <style>
+
+    #album {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+
+    
+    #album li {
+      position: relative;            
+      border: 2px solid #ccc;
+      background: #fff;
+      overflow: hidden;
+      cursor: pointer;                 
+    }
+
+    
+    #album li img {
+      display: block;
+      width: 400px;                    
+      max-width: 100%;
+      margin: 10px auto;
+    }
+
+    
+    #album li .caption {
+      display: block;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 8px 10px 14px;
+      text-transform: uppercase;
+    }
+
+    
+    #album li .description {
+      position: absolute;              
+      left: 8%;
+      right: 8%;
+      bottom: 28%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 14px;
+      text-align: center;
+      border-radius: 4px;
+      visibility: hidden;              
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+
+    #album li:hover .description {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    footer {
+      height: 40px;
+      background-color: rgb(129, 141, 179);
+      text-align: center;
+      padding-top: 20px;
+      color: rgb(211, 218, 240);
+    }
+  </style>
+</head>
+<body>
+<div id="container">
+  <main>
+    <h1>My Fourth Heading</h1>
+    <p>My Fourth paragraph.</p>
+
+  
+    <ul id="album"></ul>
+  </main>
+
+  <footer>&copy; Copyright 2020</footer>
+</div>
+
+
+<script>
+ 
+  const fileNames = [
+    "winterland1.jpg",
+    "winterland2.jpg",
+    "winterland3.jpg",
+    "winterland4.jpg",
+    "winterland5.jpg",
+    "winterland6.jpg"
+  ];
+
+ 
+  const captionTexts = [
+    "Beautiful Winter",
+    "Snow Land",
+    "Frosted Path",
+    "Golden Sunrise",
+    "Quiet Woods",
+    "Winter Light"
+  ];
+
+
+  const descTexts = [
+    "A beautiful winter scenery in the morning",
+    "Fresh snow with long morning shadows",
+    "A calm road covered with frost",
+    "Sun rising through the cold mist",
+    "Silent trees lining the path",
+    "Warm light in a cold land"
+  ];
+
+  const album = document.getElementById("album");
+  const items = [];
+
+  for (let i = 0; i < fileNames.length; i++) {
+
+    const openList  = `<li id="photo${i + 1}">`;
+    const closeList = `</li>`;
+
+    const img  = `<img src="${fileNames[i]}" alt="${captionTexts[i]}">`;
+    const cap  = `<span class="caption">${captionTexts[i].toUpperCase()}</span>`;
+    const desc = `<div class="description">${descTexts[i]}</div>`;
+
+    items.push(openList + img + cap + desc + closeList);
+  }
+
+  album.innerHTML = items.join("");
+</script>
+</body>
+</html>
+<!-- nikos is fun -->
